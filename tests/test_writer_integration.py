@@ -6,7 +6,7 @@ hand-rolled fakes cannot: a wrong SDK call path fails here immediately.
 
 import json
 
-import httpx
+import httpx2
 import pytest
 from turbopuffer import Turbopuffer
 
@@ -21,14 +21,14 @@ def recorded():
 
 @pytest.fixture
 def client(recorded):
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         recorded.append(request)
-        return httpx.Response(200, json={"status": "OK", "rows_affected": 1})
+        return httpx2.Response(200, json={"status": "OK", "rows_affected": 1})
 
     return Turbopuffer(
         api_key="test-key",
         base_url="http://tpuf.test",
-        http_client=httpx.Client(transport=httpx.MockTransport(handler)),
+        http_client=httpx2.Client(transport=httpx2.MockTransport(handler)),
     )
 
 
