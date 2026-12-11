@@ -1,4 +1,4 @@
-import httpx
+import httpx2
 import pytest
 import turbopuffer
 
@@ -29,7 +29,7 @@ class FakeClient:
 
 
 def status_error(code):
-    resp = httpx.Response(code, request=httpx.Request("POST", "http://tpuf"))
+    resp = httpx2.Response(code, request=httpx2.Request("POST", "http://tpuf"))
     return turbopuffer.APIStatusError(f"http {code}", response=resp, body=None)
 
 
@@ -195,7 +195,7 @@ class TestRetries:
 
     def test_connection_error_is_retryable(self):
         client = FakeClient(
-            errors=[turbopuffer.APIConnectionError(request=httpx.Request("POST", "http://tpuf"))]
+            errors=[turbopuffer.APIConnectionError(request=httpx2.Request("POST", "http://tpuf"))]
         )
         make_writer(client).write_transaction([Delete(id=1)])
         assert len(client.requests) == 2
